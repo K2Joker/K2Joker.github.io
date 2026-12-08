@@ -1,0 +1,118 @@
+:root {
+  --bg: #0f1115;
+  --card: #171a21;
+  --line: #262b36;
+  --text: #e8eaf0;
+  --muted: #9aa3b2;
+  --accent: #6ea8fe;
+  --radius: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;          /* centers the card, no flex hacks */
+  padding: 1.5rem;
+  background: radial-gradient(circle at 50% 0%, #1b2030, var(--bg) 60%);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---- Card ---- */
+.card {
+  width: 100%;
+  max-width: 34rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  box-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.6);
+}
+
+/* ---- Header ---- */
+.card__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #2a3040;
+  border: 2px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  letter-spacing: -0.02em;
+}
+
+.role {
+  margin: 0.15rem 0 0;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+/* ---- Bio ---- */
+.bio {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
+/* ---- Links: responsive grid, no media query needed ---- */
+.links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.6rem;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #1d222c;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s;
+}
+
+.link:hover { background: #242b38; border-color: var(--accent); }
+
+.link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- Footer ---- */
+.card__foot {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.card__foot p { margin: 0; }
+
+/* ---- Small screens ---- */
+@media (max-width: 30rem) {
+  .card__head { flex-direction: column; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
